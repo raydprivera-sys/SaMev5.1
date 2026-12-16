@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>The Quiet Hall — Hyper-Realistic Shadow & Lightning Update</title>
+<title>The Quiet Hall — 10 Levels Infinite Realism Edition</title>
 <style>
   * {
     box-sizing: border-box;
@@ -85,8 +85,8 @@
     flex-wrap: wrap;
   }
   .panel {
-    background: rgba(7, 10, 18, 0.84);
-    border: 1px solid rgba(130, 160, 255, 0.28);
+    background: rgba(7, 10, 18, 0.85);
+    border: 1px solid rgba(130, 160, 255, 0.3);
     border-radius: 11px;
     padding: 8px 12px;
     backdrop-filter: blur(10px);
@@ -109,6 +109,11 @@
     background: rgba(80, 120, 255, 0.18);
     border: 1px solid rgba(110, 150, 255, 0.35);
     color: #b9ceff;
+  }
+  .badge.level {
+    background: rgba(168, 85, 247, 0.28);
+    border-color: rgba(192, 132, 252, 0.65);
+    color: #e9d5ff;
   }
   .badge.run {
     background: rgba(56, 189, 248, 0.22);
@@ -133,7 +138,7 @@
   }
   .meter-wrap {
     margin-top: 6px;
-    width: 245px;
+    width: 260px;
     max-width: 100%;
   }
   .meter-label {
@@ -233,7 +238,7 @@
     flex-shrink: 0;
   }
   #controls-hint {
-    max-width: 345px;
+    max-width: 355px;
     font-size: 11px;
     line-height: 1.44;
     color: #cbd5e1;
@@ -385,7 +390,7 @@
     display: none;
   }
   .modal-card {
-    max-width: 590px;
+    max-width: 600px;
     width: 100%;
     background: #0b101d;
     border: 1px solid rgba(56, 189, 248, 0.42);
@@ -446,7 +451,7 @@
   <div id="top-bar">
     <div id="left-hud">
       <div id="minimap-panel" class="panel">
-        <div class="minimap-title">HALL MINI-MAP</div>
+        <div class="minimap-title" id="minimap-title">LEVEL 1 MINI-MAP</div>
         <canvas id="radar-canvas" width="138" height="138"></canvas>
         <div class="legend-grid">
           <div class="legend-item"><span class="legend-dot" style="background:#38bdf8;box-shadow:0 0 6px #38bdf8;"></span>Sasuke</div>
@@ -462,8 +467,9 @@
     <div id="right-hud">
       <div class="panel">
         <div class="stat-row">
+          <span id="level-badge" class="badge level">LEVEL 1 / 10</span>
           <span>HP: <strong id="hp-text">100%</strong></span>
-          <span>KEYS: <strong id="keys-count">0 / 5</strong></span>
+          <span>KEYS: <strong id="keys-count">0 / 3</strong></span>
           <span id="move-badge" class="badge">WALK</span>
           <span id="threat-badge" class="badge">ROAMING</span>
           <span id="audio-badge" class="badge">SFX ON</span>
@@ -484,7 +490,7 @@
           <div class="meter-bg"><div id="battery-bar-fill"></div></div>
         </div>
 
-        <div id="status-banner">Procedural stone, dynamic shadows, volumetric dust, &amp; Sasuke's lightning Chidori bolts are live!</div>
+        <div id="status-banner">Level 1: Collect 3 keys and escape through the North Gate!</div>
       </div>
 
       <div id="controls-hint" class="panel">
@@ -514,17 +520,17 @@
 
 <div id="overlay">
   <div class="modal-card">
-    <h1 id="modal-title">The Quiet Hall — Hyper-Realistic Update</h1>
+    <h1 id="modal-title">The Quiet Hall — 10 Levels Infinite Realism</h1>
     <p id="modal-desc">
-      Real-time dynamic shadows, procedural normal/roughness stone &amp; marble textures, floating dust motes, crouch stealth, and Sasuke's crackling 3D Chidori lightning bolts!
+      Survive 10 escalating levels of hyper-realistic shadows, procedural marble &amp; stone architecture, crackling 3D Chidori lightning, and increasing key hunts!
     </p>
     <ul class="feature-list">
-      <li><strong>Real-Time Shadows &amp; Procedural PBR Textures:</strong> Engraved marble tiles, carved stone walls, glowing wall sconces, flickering emergency lamps, and floating dust particles.</li>
-      <li><strong>Crackling 3D Chidori Lightning &amp; Dynamic Heartbeat:</strong> Sasuke's Chidori arcs jagged 3D lightning bolts with thunder flashes, while proximity triggers a realistic heartbeat pulse.</li>
-      <li><strong>Crouch Stealth &amp; Battery Management:</strong> Press <strong>C / Ctrl</strong> (or <strong>CROUCH</strong>) to sneak silently and shrink enemy sight radius; turn off your flashlight when safe so its battery recharges.</li>
-      <li><strong>Top-Left Color-Coded Mini-Map:</strong> Track <strong>Sasuke</strong> (Blue, 100% DMG), <strong>El Silbón</strong> (Green, 20%), <strong>Krampus</strong> (Red, 20%), <strong>Folklore Myth</strong> (Violet, 20%), and <strong>Coyote Mimic</strong> (Orange, 20%).</li>
+      <li><strong>10 Escalating Levels (More Keys Every Level):</strong> Start with <strong>3 keys</strong> on Level 1 and climb all the way to <strong>12 keys</strong> on Level 10—each level shifts hall lighting, fog density, and monster speed.</li>
+      <li><strong>Hyper-Realistic Shadows &amp; Procedural PBR Textures:</strong> Dynamic <code>PCFSoftShadowMap</code> shadows, veined marble tiles, carved stone walls, floating dust motes, and glowing key beacons.</li>
+      <li><strong>Crackling 3D Chidori Lightning &amp; Heartbeat Pulse:</strong> <strong>Sasuke</strong> (Blue, 100% DMG) arcs jagged 3D lightning bolts with thunder flashes, while <strong>El Silbón</strong> (Green), <strong>Krampus</strong> (Red), <strong>Folklore Myth</strong> (Violet), and <strong>Coyote Mimic</strong> (Orange) deal 20% damage each.</li>
+      <li><strong>Crouch Stealth &amp; Rechargeable Flashlight:</strong> Press <strong>C / Ctrl</strong> (or <strong>CROUCH</strong>) to sneak silently and shrink enemy sight radius; turn off your flashlight when safe so its battery recharges.</li>
     </ul>
-    <button id="start-btn" class="primary-btn">Enter The Realistic Hall</button>
+    <button id="start-btn" class="primary-btn">Start Level 1 (3 Keys)</button>
   </div>
 </div>
 
@@ -538,19 +544,39 @@ const CONFIG = {
   wallThickness: 1.0,
   standEyeHeight: 1.95,
   crouchEyeHeight: 1.15,
-  walkSpeed: 6.2,
-  runSpeed: 10.6,
-  crouchSpeed: 3.3,
-  staminaDrain: 27,
-  staminaRegen: 22,
-  batteryDrain: 5.5,
-  batteryRegen: 11.0,
-  totalKeys: 5,
+  walkSpeed: 6.3,
+  runSpeed: 10.8,
+  crouchSpeed: 3.35,
+  staminaDrain: 26,
+  staminaRegen: 23,
+  batteryDrain: 5.0,
+  batteryRegen: 12.0,
+  maxLevels: 10,
 };
+
+const LEVEL_THEMES = [
+  { name: "Level 1 — Marble Atrium", fogHex: 0x040711, lightHex: 0x93c5fd, speedMult: 0.92, sightBonus: -1.5 },
+  { name: "Level 2 — Cobalt Corridor", fogHex: 0x040914, lightHex: 0x7dd3fc, speedMult: 0.96, sightBonus: -1.0 },
+  { name: "Level 3 — Emerald Vault", fogHex: 0x030c0b, lightHex: 0x6ee7b7, speedMult: 1.0, sightBonus: -0.5 },
+  { name: "Level 4 — Amber Catacomb", fogHex: 0x0d0904, lightHex: 0xfcd34d, speedMult: 1.04, sightBonus: 0.0 },
+  { name: "Level 5 — Crimson Gallery", fogHex: 0x100407, lightHex: 0xfca5a5, speedMult: 1.08, sightBonus: 0.5 },
+  { name: "Level 6 — Violet Sanctum", fogHex: 0x0a0412, lightHex: 0xd8b4fe, speedMult: 1.12, sightBonus: 1.0 },
+  { name: "Level 7 — Obsidian Crypt", fogHex: 0x030407, lightHex: 0x94a3b8, speedMult: 1.16, sightBonus: 1.5 },
+  { name: "Level 8 — Storm Chamber", fogHex: 0x030814, lightHex: 0x38bdf8, speedMult: 1.2, sightBonus: 2.0 },
+  { name: "Level 9 — Blood Eclipse", fogHex: 0x130305, lightHex: 0xf87171, speedMult: 1.24, sightBonus: 2.5 },
+  { name: "Level 10 — Infinite Abyss", fogHex: 0x05020d, lightHex: 0xc084fc, speedMult: 1.28, sightBonus: 3.0 },
+];
+
+function getKeysRequiredForLevel(lvl) {
+  // Level 1 = 3 keys, Level 2 = 4 keys, ..., Level 10 = 12 keys
+  return 2 + lvl;
+}
 
 const canvas = document.getElementById("game-canvas");
 const radarCanvas = document.getElementById("radar-canvas");
 const radarCtx = radarCanvas.getContext("2d");
+const minimapTitleEl = document.getElementById("minimap-title");
+const levelBadgeEl = document.getElementById("level-badge");
 const lightningFlashEl = document.getElementById("lightning-flash");
 const dangerVignetteEl = document.getElementById("danger-vignette");
 const hpTextEl = document.getElementById("hp-text");
@@ -585,7 +611,7 @@ const isTouchDevice =
   navigator.maxTouchPoints > 0 ||
   window.matchMedia("(pointer: coarse)").matches;
 
-// Procedural Web Audio API (Steps, Heartbeat, Thunder, Chidori, Whistles)
+// Procedural Web Audio API (Steps, Heartbeat, Thunder, Chidori, Level Fanfare)
 let audioCtx = null;
 let sfxEnabled = true;
 
@@ -629,8 +655,14 @@ function playHeartbeatSfx() {
 }
 
 function playKeySfx() {
-  playTone({ freq: 587.33, endFreq: 880, duration: 0.16, type: "sine", gain: 0.1 });
-  setTimeout(() => playTone({ freq: 880, endFreq: 1174.66, duration: 0.2, type: "sine", gain: 0.09 }), 90);
+  playTone({ freq: 587.33, endFreq: 880, duration: 0.15, type: "sine", gain: 0.1 });
+  setTimeout(() => playTone({ freq: 880, endFreq: 1174.66, duration: 0.18, type: "sine", gain: 0.09 }), 85);
+}
+
+function playLevelClearSfx() {
+  playTone({ freq: 523.25, endFreq: 659.25, duration: 0.16, type: "sine", gain: 0.11 });
+  setTimeout(() => playTone({ freq: 659.25, endFreq: 783.99, duration: 0.16, type: "sine", gain: 0.11 }), 110);
+  setTimeout(() => playTone({ freq: 783.99, endFreq: 1046.5, duration: 0.28, type: "sine", gain: 0.12 }), 220);
 }
 
 function playChidoriSfx() {
@@ -673,7 +705,7 @@ function toggleSfx() {
   if (sfxEnabled) playClickSfx();
 }
 
-// Procedural Canvas PBR Textures (Marble Floor, Carved Stone Walls, Roughness/Bump Maps)
+// Procedural Canvas PBR Textures
 function createProceduralTexture(drawFn, size = 256, repeatX = 8, repeatY = 8) {
   const c = document.createElement("canvas");
   c.width = size;
@@ -695,7 +727,6 @@ const floorColorTex = createProceduralTexture((ctx, s) => {
   ctx.fillRect(0, 0, half, half);
   ctx.fillRect(half, half, half, half);
 
-  // Subtle marble veins
   ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
   ctx.lineWidth = 1.5;
   for (let i = 0; i < 18; i++) {
@@ -711,7 +742,6 @@ const floorColorTex = createProceduralTexture((ctx, s) => {
     );
     ctx.stroke();
   }
-  // Grout lines
   ctx.strokeStyle = "#070a10";
   ctx.lineWidth = 3;
   ctx.strokeRect(0, 0, half, half);
@@ -771,7 +801,7 @@ const wallBumpTex = createProceduralTexture((ctx, s) => {
   }
 }, 256, 10, 3);
 
-// Three.js Renderer with Real-Time Shadows & Filmic Tone Mapping
+// Three.js Renderer, Scene & Camera
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -781,14 +811,14 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.18;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x03050a);
-scene.fog = new THREE.FogExp2(0x03050a, 0.025);
+scene.background = new THREE.Color(0x040711);
+scene.fog = new THREE.FogExp2(0x040711, 0.024);
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 150);
 camera.rotation.order = "YXZ";
 scene.add(camera);
 
-// Hall Lights + Wall Sconces
+// Hall Lights
 let hallLightEnabled = true;
 const ambientLight = new THREE.AmbientLight(0x2a3960, 0.72);
 scene.add(ambientLight);
@@ -818,7 +848,7 @@ for (let idx = 0; idx < lightCoords.length; idx++) {
   ceilingLights.push(pt);
 }
 
-// Shadow-Casting Volumetric-Feel Flashlight with Battery
+// Shadow-Casting Flashlight with Battery
 let flashlightEnabled = true;
 let flashlightBattery = 100;
 const flashlight = new THREE.SpotLight(0xf8fafc, 44, 40, Math.PI / 5.4, 0.45, 1.15);
@@ -832,7 +862,6 @@ flashlight.shadow.bias = -0.001;
 const flashlightTarget = new THREE.Object3D();
 flashlightTarget.position.set(0.24, -0.14, -14);
 
-// Subtle glowing flashlight beam cone
 const beamConeGeo = new THREE.ConeGeometry(2.8, 11, 20, 1, true);
 beamConeGeo.translate(0, -5.5, 0);
 beamConeGeo.rotateX(Math.PI / 2);
@@ -867,7 +896,7 @@ function applyLightStates(playSound = false) {
   if (playSound) playClickSfx();
 }
 
-// Hall Geometry, Reflective Floor, Carved Stone Pillars & Wall Sconces
+// Hall Geometry & Colliders
 const floorMat = new THREE.MeshStandardMaterial({
   map: floorColorTex,
   bumpMap: floorBumpTex,
@@ -927,7 +956,6 @@ createWall(0, halfD + t / 2, CONFIG.hallWidth + t * 2, t);
 createWall(-halfW - t / 2, 0, t, CONFIG.hallDepth);
 createWall(halfW + t / 2, 0, t, CONFIG.hallDepth);
 
-// Decorative Ceiling Rafters for architectural depth
 const rafterMat = new THREE.MeshStandardMaterial({ color: 0x161d2e, roughness: 0.6, metalness: 0.35 });
 for (let rz = -20; rz <= 20; rz += 8) {
   const beam = new THREE.Mesh(new THREE.BoxGeometry(CONFIG.hallWidth, 0.55, 0.75), rafterMat);
@@ -952,7 +980,6 @@ for (const [px, pz, pw, pd] of pillars) {
   scene.add(mesh);
   addBoxCollider(px, pz, pw, pd, true);
 
-  // Pillar base & capital trim
   const trim = new THREE.Mesh(new THREE.BoxGeometry(pw + 0.3, 0.45, pd + 0.3), rafterMat);
   trim.position.set(px, 0.225, pz);
   scene.add(trim);
@@ -1019,14 +1046,25 @@ function hasLineOfSight(ax, az, bx, bz) {
   return true;
 }
 
-// 5 Keys + North Exit Gate
-const keyPositions = [
-  [-14, -18],
-  [14, -18],
-  [0, -21],
-  [-13, 12],
-  [13, 12],
-];
+function isPositionClear(x, z, clearance = 1.4) {
+  if (Math.abs(x) > halfW - clearance || Math.abs(z) > halfD - clearance) return false;
+  // Keep keys away from immediate player spawn (0, 21)
+  if (Math.hypot(x - 0, z - 21) < 5.5) return false;
+  for (const box of colliders) {
+    if (
+      x > box.minX - clearance &&
+      x < box.maxX + clearance &&
+      z > box.minZ - clearance &&
+      z < box.maxZ + clearance
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// Dynamic Per-Level Key Spawning (Level 1 = 3 keys ... Level 10 = 12 keys)
+let keyItems = [];
 const keyMat = new THREE.MeshStandardMaterial({
   color: 0xfacc15,
   emissive: 0xeab308,
@@ -1034,19 +1072,50 @@ const keyMat = new THREE.MeshStandardMaterial({
   metalness: 0.9,
   roughness: 0.15,
 });
-const keyItems = keyPositions.map(([kx, kz], idx) => {
-  const group = new THREE.Group();
-  group.position.set(kx, 1.15, kz);
-  const head = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.07, 10, 20), keyMat);
-  const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.52, 0.09), keyMat);
-  shaft.position.y = -0.34;
-  const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.08, 0.09), keyMat);
-  tooth.position.set(0.08, -0.52, 0);
-  const keyGlow = new THREE.PointLight(0xfacc15, 2.2, 5.5, 1.6);
-  group.add(head, shaft, tooth, keyGlow);
-  scene.add(group);
-  return { id: idx, x: kx, z: kz, collected: false, mesh: group };
-});
+
+function buildKeysForLevel(count) {
+  for (const old of keyItems) {
+    scene.remove(old.mesh);
+  }
+  keyItems = [];
+
+  const placedCoords = [];
+  for (let idx = 0; idx < count; idx++) {
+    let kx = 0;
+    let kz = 0;
+    for (let attempt = 0; attempt < 80; attempt++) {
+      const cx = (Math.random() * 2 - 1) * (halfW - 2.6);
+      const cz = (Math.random() * 2 - 1) * (halfD - 2.6);
+      if (!isPositionClear(cx, cz, 1.45)) continue;
+      let tooClose = false;
+      for (const [px, pz] of placedCoords) {
+        if (Math.hypot(cx - px, cz - pz) < 4.2) {
+          tooClose = true;
+          break;
+        }
+      }
+      if (!tooClose) {
+        kx = cx;
+        kz = cz;
+        break;
+      }
+    }
+    placedCoords.push([kx, kz]);
+
+    const group = new THREE.Group();
+    group.position.set(kx, 1.15, kz);
+    const head = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.07, 10, 20), keyMat);
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.52, 0.09), keyMat);
+    shaft.position.y = -0.34;
+    const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.08, 0.09), keyMat);
+    tooth.position.set(0.08, -0.52, 0);
+    const keyGlow = new THREE.PointLight(0xfacc15, 2.2, 5.5, 1.6);
+    group.add(head, shaft, tooth, keyGlow);
+    scene.add(group);
+
+    keyItems.push({ id: idx, x: kx, z: kz, collected: false, mesh: group });
+  }
+}
 
 const exitGateMat = new THREE.MeshStandardMaterial({
   color: 0x334155,
@@ -1117,7 +1186,6 @@ function makeHumanoidMesh(bodyColor, accentColor, headColor = 0xf1c27d) {
 
 function makeSasukeMesh() {
   const g = makeHumanoidMesh(0x14243b, 0x38bdf8, 0xf1c27d);
-  // Spiky dark hair
   const hairMat = new THREE.MeshStandardMaterial({ color: 0x0b101b, roughness: 0.7 });
   const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.2, 0.54), hairMat);
   hairTop.position.set(0, 2.48, -0.02);
@@ -1133,7 +1201,6 @@ function makeSasukeMesh() {
   const chidoriLight = new THREE.PointLight(0x38bdf8, 0, 16, 1.4);
   chidoriLight.position.copy(chidoriOrb.position);
 
-  // Jagged 3D lightning arcs around Sasuke's Chidori hand
   const lightningBolts = [];
   const boltMat = new THREE.LineBasicMaterial({ color: 0x7dd3fc });
   for (let b = 0; b < 6; b++) {
@@ -1243,8 +1310,8 @@ const roamers = [
     mapColor: "#38bdf8",
     damage: 100,
     roamSpeed: 4.3,
-    chaseSpeed: 6.8,
-    baseSight: 19.0,
+    chaseSpeed: 6.7,
+    baseSight: 18.5,
     attackCooldown: 1.0,
     cdTimer: 0,
     lostSightTimer: 0,
@@ -1260,8 +1327,8 @@ const roamers = [
     mapColor: "#4ade80",
     damage: 20,
     roamSpeed: 4.0,
-    chaseSpeed: 5.8,
-    baseSight: 16.0,
+    chaseSpeed: 5.7,
+    baseSight: 15.5,
     attackCooldown: 1.25,
     cdTimer: 0,
     lostSightTimer: 0,
@@ -1276,8 +1343,8 @@ const roamers = [
     mapColor: "#ef4444",
     damage: 20,
     roamSpeed: 3.9,
-    chaseSpeed: 5.9,
-    baseSight: 15.5,
+    chaseSpeed: 5.8,
+    baseSight: 15.0,
     attackCooldown: 1.25,
     cdTimer: 0,
     lostSightTimer: 0,
@@ -1292,8 +1359,8 @@ const roamers = [
     mapColor: "#c084fc",
     damage: 20,
     roamSpeed: 3.8,
-    chaseSpeed: 5.6,
-    baseSight: 15.0,
+    chaseSpeed: 5.5,
+    baseSight: 14.5,
     attackCooldown: 1.3,
     cdTimer: 0,
     lostSightTimer: 0,
@@ -1307,9 +1374,9 @@ const roamers = [
     kind: "coyote",
     mapColor: "#fb923c",
     damage: 20,
-    roamSpeed: 4.6,
-    chaseSpeed: 6.4,
-    baseSight: 16.5,
+    roamSpeed: 4.5,
+    chaseSpeed: 6.3,
+    baseSight: 16.0,
     attackCooldown: 1.15,
     cdTimer: 0,
     lostSightTimer: 0,
@@ -1334,7 +1401,7 @@ for (let i = 0; i < roamers.length; i++) {
   scene.add(roamers[i].mesh);
 }
 
-// Player & Controls State
+// Player, Level & Controls State
 const keysPressed = new Set();
 let joyX = 0;
 let joyY = 0;
@@ -1347,6 +1414,8 @@ let yaw = 0;
 let pitch = 0;
 let currentEyeHeight = CONFIG.standEyeHeight;
 let bobTimer = 0;
+let currentLevel = 1;
+let totalKeysNeeded = getKeysRequiredForLevel(1);
 let hp = 100;
 let stamina = 100;
 let runHeld = false;
@@ -1355,6 +1424,7 @@ let crouchHeld = false;
 let crouchToggle = false;
 let keysCollected = 0;
 let gameMode = "menu";
+let pendingNextLevel = false;
 let stepAccum = 0;
 let heartbeatTimer = 0;
 
@@ -1383,25 +1453,32 @@ function triggerLightningFlash() {
   }, 90);
 }
 
-function endGame(won, reason) {
-  gameMode = won ? "victory" : "gameover";
-  mobileControlsEl.classList.remove("active");
-  dangerVignetteEl.style.background = "radial-gradient(circle at center, transparent 48%, rgba(220, 38, 38, 0) 100%)";
-  if (document.pointerLockElement === canvas) {
-    document.exitPointerLock();
+function applyLevelAtmosphere(lvl) {
+  const theme = LEVEL_THEMES[(lvl - 1) % LEVEL_THEMES.length];
+  scene.background.setHex(theme.fogHex);
+  scene.fog.color.setHex(theme.fogHex);
+  scene.fog.density = 0.021 + lvl * 0.0009;
+  for (const l of ceilingLights) {
+    l.color.setHex(theme.lightHex);
   }
-  modalTitleEl.textContent = won ? "You Escaped The Quiet Hall!" : "YOU WERE KILLED";
-  modalDescEl.textContent = reason;
-  startBtnEl.textContent = "Play Again";
-  overlayEl.classList.remove("hidden");
-  setToast("");
+  levelBadgeEl.textContent = `LEVEL ${lvl} / ${CONFIG.maxLevels}`;
+  minimapTitleEl.textContent = `LEVEL ${lvl} MINI-MAP`;
 }
 
-function resetGame() {
+function setupLevel(lvl, restoreFullHp = false) {
   ensureAudio();
-  hp = 100;
+  currentLevel = lvl;
+  totalKeysNeeded = getKeysRequiredForLevel(lvl);
+  applyLevelAtmosphere(lvl);
+
+  if (restoreFullHp) {
+    hp = 100;
+  } else {
+    // Reward +25% HP recovery when advancing to a new level
+    hp = Math.min(100, hp + 25);
+  }
   stamina = 100;
-  flashlightBattery = 100;
+  flashlightBattery = Math.min(100, flashlightBattery + 40);
   runHeld = false;
   runToggle = false;
   crouchHeld = false;
@@ -1414,11 +1491,8 @@ function resetGame() {
   updateHpHud();
 
   keysCollected = 0;
-  keysCountEl.textContent = `0 / ${CONFIG.totalKeys}`;
-  for (const item of keyItems) {
-    item.collected = false;
-    item.mesh.visible = true;
-  }
+  keysCountEl.textContent = `0 / ${totalKeysNeeded}`;
+  buildKeysForLevel(totalKeysNeeded);
   exitGateMat.emissive.setHex(0xef4444);
 
   hallLightEnabled = true;
@@ -1452,8 +1526,9 @@ function resetGame() {
     }
   }
 
-  statusBannerEl.textContent =
-    "Procedural stone, dynamic shadows, volumetric dust, & Sasuke's lightning Chidori bolts are live!";
+  const theme = LEVEL_THEMES[(lvl - 1) % LEVEL_THEMES.length];
+  statusBannerEl.textContent = `${theme.name}: Collect all ${totalKeysNeeded} keys and reach the North Gate!`;
+  pendingNextLevel = false;
   gameMode = "playing";
   overlayEl.classList.add("hidden");
   if (isTouchDevice) {
@@ -1463,7 +1538,59 @@ function resetGame() {
   }
 }
 
-startBtnEl.addEventListener("click", () => resetGame());
+function handleLevelComplete() {
+  mobileControlsEl.classList.remove("active");
+  dangerVignetteEl.style.background = "radial-gradient(circle at center, transparent 48%, rgba(220, 38, 38, 0) 100%)";
+  if (document.pointerLockElement === canvas) {
+    document.exitPointerLock();
+  }
+  setToast("");
+
+  if (currentLevel >= CONFIG.maxLevels) {
+    gameMode = "victory";
+    pendingNextLevel = false;
+    modalTitleEl.textContent = "ALL 10 LEVELS CONQUERED!";
+    modalDescEl.textContent = `Incredible! You survived all 10 levels of The Quiet Hall and collected all ${getKeysRequiredForLevel(
+      10
+    )} keys on the final floor!`;
+    startBtnEl.textContent = "Play From Level 1";
+    overlayEl.classList.remove("hidden");
+  } else {
+    gameMode = "levelclear";
+    pendingNextLevel = true;
+    const nextLvl = currentLevel + 1;
+    const nextKeys = getKeysRequiredForLevel(nextLvl);
+    modalTitleEl.textContent = `Level ${currentLevel} Escaped!`;
+    modalDescEl.textContent = `You collected all ${totalKeysNeeded} keys! Ready for Level ${nextLvl} / ${CONFIG.maxLevels}, where you must find ${nextKeys} keys (+25% HP & +40% Battery restored).`;
+    startBtnEl.textContent = `Enter Level ${nextLvl} (${nextKeys} Keys)`;
+    overlayEl.classList.remove("hidden");
+  }
+}
+
+function endGameOver(reason) {
+  gameMode = "gameover";
+  pendingNextLevel = false;
+  mobileControlsEl.classList.remove("active");
+  dangerVignetteEl.style.background = "radial-gradient(circle at center, transparent 48%, rgba(220, 38, 38, 0) 100%)";
+  if (document.pointerLockElement === canvas) {
+    document.exitPointerLock();
+  }
+  modalTitleEl.textContent = `KILLED ON LEVEL ${currentLevel}`;
+  modalDescEl.textContent = reason;
+  startBtnEl.textContent = `Retry Level ${currentLevel}`;
+  overlayEl.classList.remove("hidden");
+  setToast("");
+}
+
+startBtnEl.addEventListener("click", () => {
+  if (pendingNextLevel) {
+    setupLevel(currentLevel + 1, false);
+  } else if (gameMode === "gameover") {
+    setupLevel(currentLevel, true);
+  } else {
+    setupLevel(1, true);
+  }
+});
 
 canvas.addEventListener("contextmenu", (e) => {
   e.preventDefault();
@@ -1668,13 +1795,13 @@ function collectKey(item) {
   item.collected = true;
   item.mesh.visible = false;
   keysCollected += 1;
-  keysCountEl.textContent = `${keysCollected} / ${CONFIG.totalKeys}`;
+  keysCountEl.textContent = `${keysCollected} / ${totalKeysNeeded}`;
   playKeySfx();
-  if (keysCollected >= CONFIG.totalKeys) {
+  if (keysCollected >= totalKeysNeeded) {
     exitGateMat.emissive.setHex(0x22c55e);
-    statusBannerEl.textContent = "All 5 keys collected! Escape through the North Gate!";
+    statusBannerEl.textContent = `All ${totalKeysNeeded} keys collected! Sprint to the glowing North Gate!`;
   } else {
-    statusBannerEl.textContent = `Collected key (${keysCollected}/${CONFIG.totalKeys}).`;
+    statusBannerEl.textContent = `Level ${currentLevel}: Collected key (${keysCollected}/${totalKeysNeeded}).`;
   }
 }
 
@@ -1715,7 +1842,7 @@ function drawHallRadar(nowSec = 0) {
   radarCtx.lineWidth = 1.4;
   radarCtx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
 
-  radarCtx.fillStyle = keysCollected >= CONFIG.totalKeys ? "#22c55e" : "#ef4444";
+  radarCtx.fillStyle = keysCollected >= totalKeysNeeded ? "#22c55e" : "#ef4444";
   radarCtx.fillRect(mapX(-2.4), pad - 2, mapX(2.4) - mapX(-2.4), 4);
 
   radarCtx.fillStyle = "rgba(100, 116, 139, 0.72)";
@@ -1783,6 +1910,7 @@ let lastTime = performance.now();
 function update(dt) {
   if (gameMode !== "playing") return;
   const nowSec = performance.now() * 0.001;
+  const levelCfg = LEVEL_THEMES[(currentLevel - 1) % LEVEL_THEMES.length];
 
   // Drift atmospheric dust motes gently
   const dustAttr = dustGeo.getAttribute("position");
@@ -1822,7 +1950,7 @@ function update(dt) {
     stamina = Math.min(100, stamina + CONFIG.staminaRegen * dt);
   }
 
-  // Flashlight battery drain & recharge + realistic low-battery flicker
+  // Flashlight battery drain & recharge
   if (flashlightEnabled && flashlightBattery > 0) {
     flashlightBattery = Math.max(0, flashlightBattery - CONFIG.batteryDrain * dt);
     if (flashlightBattery <= 0) {
@@ -1849,7 +1977,6 @@ function update(dt) {
   playerPos.z += wishDir.z * speed * dt;
   resolveWorldCollisions(playerPos, 0.55);
 
-  // Smooth crouch transition + realistic camera head-bob & sway
   const targetEye = isCrouching ? CONFIG.crouchEyeHeight : CONFIG.standEyeHeight;
   currentEyeHeight += (targetEye - currentEyeHeight) * Math.min(1, dt * 10);
 
@@ -1872,7 +1999,6 @@ function update(dt) {
     camera.position.set(playerPos.x, currentEyeHeight + Math.sin(bobTimer) * 0.015, playerPos.z);
   }
 
-  // Dynamic FOV boost while sprinting
   const targetFov = wantsRun ? 82 : 75;
   if (Math.abs(camera.fov - targetFov) > 0.05) {
     camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 8);
@@ -1911,17 +2037,17 @@ function update(dt) {
   }
   setToast(nearPrompt);
 
-  if (keysCollected >= CONFIG.totalKeys) {
+  if (keysCollected >= totalKeysNeeded) {
     const distGate = Math.hypot(playerPos.x - 0, playerPos.z - (-halfD + 0.35));
     if (distGate < 2.8) {
-      playKeySfx();
-      endGame(true, "You collected all 5 keys and escaped the realistic hunt!");
+      playLevelClearSfx();
+      handleLevelComplete();
       return;
     }
   }
 
-  // Stealth & Noise Awareness Multiplier (crouching shrinks enemy sight radius!)
-  const awarenessBonus = (flashlightEnabled ? 2.5 : -1.8) + (wantsRun ? 2.6 : isCrouching ? -4.2 : 0);
+  const awarenessBonus =
+    levelCfg.sightBonus + (flashlightEnabled ? 2.4 : -1.8) + (wantsRun ? 2.5 : isCrouching ? -4.2 : 0);
 
   let anyChasing = false;
   let activeChaserName = "";
@@ -1981,11 +2107,11 @@ function update(dt) {
       }
 
       const speedMult =
-        r.kind === "sasuke" && r.chidoriCharge > 0
+        (r.kind === "sasuke" && r.chidoriCharge > 0
           ? 0.45
           : r.kind === "coyote"
           ? 1.0 + Math.sin(nowSec * 9.5) * 0.22
-          : 1.0;
+          : 1.0) * levelCfg.speedMult;
 
       moveRate = r.chaseSpeed * speedMult;
       if (distP > 0.05) {
@@ -2006,7 +2132,7 @@ function update(dt) {
       if (distT < 1.35) {
         r.target = pickRoamingPoint(r.mesh.position.x, r.mesh.position.z);
       } else {
-        moveRate = r.roamSpeed;
+        moveRate = r.roamSpeed * levelCfg.speedMult;
         r.mesh.position.x += (dxT / distT) * moveRate * dt;
         r.mesh.position.z += (dzT / distT) * moveRate * dt;
         resolveWorldCollisions(r.mesh.position, 0.52);
@@ -2014,7 +2140,6 @@ function update(dt) {
       }
     }
 
-    // Realistic limb stride & floating animation
     r.stridePhase += moveRate * dt * 2.1;
     if (r.mesh.userData.legL && r.mesh.userData.legR) {
       const swing = Math.sin(r.stridePhase) * 0.55;
@@ -2031,7 +2156,6 @@ function update(dt) {
       r.mesh.position.y = 0.22 + Math.sin(nowSec * 4.2) * 0.16;
     }
 
-    // Hit detection
     if (distP <= 1.38 && r.cdTimer <= 0) {
       r.cdTimer = r.attackCooldown;
       hp = Math.max(0, hp - r.damage);
@@ -2040,7 +2164,7 @@ function update(dt) {
 
       if (hp <= 0) {
         playHitSfx(true);
-        endGame(false, `${r.name} hit you (${r.damage}% damage) and killed you!`);
+        endGameOver(`${r.name} hit you (${r.damage}% damage) on Level ${currentLevel}!`);
         return;
       } else {
         playHitSfx(false);
@@ -2049,7 +2173,6 @@ function update(dt) {
     }
   }
 
-  // Proximity Heartbeat & Red Vignette
   if (closestThreatDist < 11) {
     heartbeatTimer -= dt;
     const beatInterval = Math.max(0.38, (closestThreatDist / 11) * 0.95);
@@ -2102,6 +2225,7 @@ window.addEventListener("resize", () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
+buildKeysForLevel(getKeysRequiredForLevel(1));
 applyLightStates(false);
 drawHallRadar(0);
 requestAnimationFrame(animate);
